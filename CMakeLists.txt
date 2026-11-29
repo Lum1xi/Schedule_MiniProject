@@ -5,6 +5,8 @@ set(CMAKE_CXX_STANDARD 14)
 
 add_executable(Schedule_MiniProject
         main.cpp
-        Classes/DataTime.cpp
         Classes/DataTime.h
-        Classes/MonthType.h)
+        Classes/MonthType.h
+        Classes/lesson.h
+        Classes/lessonType.h
+        Classes/Professor.h)
