@@ -11,7 +11,12 @@ public:
         Time(int hour, int minute) : hour(hour), minute(minute) {
         }
 
-        int getFullTime() const { return hour * 100 + minute; };
+        int getFullTime() const {
+            int to_return[2] = {hour, minute};
+            return *to_return;
+
+
+        };
     };
 
     DataTime(int day, MonthType month, int year, Time time) : day(day), month(month), year(year), time(time) {

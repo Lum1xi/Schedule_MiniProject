@@ -3,33 +3,39 @@
 #include "lessonType.h"
 #include "Professor.h"
 #include <string>
-#include <utility>
+#define LIST_SIZE 100
 using namespace std;
 class lesson {
-
-    string name_of_lesson;
+    char name_of_lesson[LIST_SIZE];
     lessonType lesson_type;
-    Professor professor;
+    Professor &professor;
     DataTime lesson_Start;
     DataTime lesson_End;
 
 public:
-    lesson(string name_of_lesson, lessonType lesson_type, Professor professor, DataTime lesson_Start, DataTime lesson_End) :
-    name_of_lesson(std::move(name_of_lesson)),
-    lesson_type(lesson_type),
-    professor(std::move(professor)),
-    lesson_Start(lesson_Start),
-    lesson_End(lesson_End)
-    {}
+    lesson(const char name_of_lesson[], lessonType lesson_type, Professor &professor,
+          const DataTime &lesson_Start, const DataTime &lesson_End) :
+       lesson_type(lesson_type),
+       professor(professor),
+       lesson_Start(lesson_Start),
+       lesson_End(lesson_End)
+    {
+        set_name_of_lesson(name_of_lesson);
+    }
 
     //сетери
-    void set_name_of_lesson(const string& name) {
-        name_of_lesson = name;
+    void set_name_of_lesson(const char new_name[]) {
+        int i = 0;
+        while (new_name[i] != '\0' && i < 99) {
+            name_of_lesson[i] = new_name[i];
+            i++;
+        }
+        name_of_lesson[i] = '\0';
     }
     void set_lesson_type(lessonType new_type) {
         lesson_type = new_type;
     }
-    void set_professor(const Professor& new_professor) {
+    void set_professor(const Professor& new_professor) const {
         professor = new_professor;
     }
     void set_lesson_Start(const DataTime& new_start) {
