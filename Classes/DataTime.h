@@ -8,20 +8,25 @@ public:
         int minute;
 
     public:
-        Time(int hour, int minute) : hour(hour), minute(minute) {
-        }
+        Time(int hour, int minute);
 
-        int getFullTime() const {
-            int to_return[2] = {hour, minute};
-            return *to_return;
-
-
-        };
+        //гетери
+        int get_hour() const;
+        int get_minute() const;
+        // кількість хвилин від початку доби (09:30 -> 570), -1 якщо час не задано
+        int getFullTime() const;
     };
 
-    DataTime(int day, MonthType month, int year, Time time) : day(day), month(month), year(year), time(time) {
-    };
-    DataTime(int day, MonthType month, int year) : day(day), month(month), year(year) {}
+    DataTime(int day, MonthType month, int year, Time time);
+    DataTime(int day, MonthType month, int year);
+
+    //гетери
+    int get_day() const;
+    MonthType get_month() const;
+    int get_year() const;
+    Time get_time() const;
+    bool has_time() const;
+
 private:
     int day;
     MonthType month;
