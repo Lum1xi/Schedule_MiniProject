@@ -6,7 +6,7 @@
 #define LIST_SIZE 100
 using namespace std;
 class lesson {
-    char name_of_lesson[LIST_SIZE];
+    char name_of_lesson[LIST_SIZE]{};
     lessonType lesson_type;
     Professor &professor;
     DataTime lesson_Start;
@@ -44,6 +44,10 @@ public:
     void set_lesson_End(const DataTime& new_end) {
         lesson_End = new_end;
     }
-    //гетери
-
+    // //гетери
+    // DataTime get_lesson_Times() const {
+    //     DataTime to_return[2] = {this->lesson_Start, this->lesson_End};
+    //     return *to_return;
+    // }
+    //
 };

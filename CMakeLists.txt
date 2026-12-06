@@ -9,4 +9,5 @@ add_executable(Schedule_MiniProject
         Classes/MonthType.h
         Classes/lesson.h
         Classes/lessonType.h
-        Classes/Professor.h)
+        Classes/Professor.h
+        Classes/work_day.h)

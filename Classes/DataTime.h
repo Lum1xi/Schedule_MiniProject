@@ -21,10 +21,10 @@ public:
 
     DataTime(int day, MonthType month, int year, Time time) : day(day), month(month), year(year), time(time) {
     };
-
+    DataTime(int day, MonthType month, int year) : day(day), month(month), year(year) {}
 private:
     int day;
     MonthType month;
     int year;
-    Time time;
+    Time time{-1, -1};
 };
