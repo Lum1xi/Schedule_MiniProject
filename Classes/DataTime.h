@@ -1,30 +1,30 @@
 #pragma once
+#include <ostream>
 #include "MonthType.h"
 
+class lesson;
+
 class DataTime {
+    friend class schedule_file;
+    friend std::ostream &operator<<(std::ostream &out, const lesson &item);
+
 public:
     class Time {
+        friend class schedule_file;
+        friend std::ostream &operator<<(std::ostream &out, const Time &time);
         int hour;
         int minute;
 
     public:
         Time(int hour, int minute);
 
-        //гетери
         int get_hour() const;
         int get_minute() const;
-        // кількість хвилин від початку доби (09:30 -> 570), -1 якщо час не задано
-        int getFullTime() const;
     };
 
     DataTime(int day, MonthType month, int year, Time time);
     DataTime(int day, MonthType month, int year);
 
-    //гетери
-    int get_day() const;
-    MonthType get_month() const;
-    int get_year() const;
-    Time get_time() const;
     bool has_time() const;
 
 private:

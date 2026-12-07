@@ -1,7 +1,5 @@
 #include "lesson.h"
 
-// "порожній" викладач для пари, створеної без параметрів,
-// щоб get_professor() завжди повертав справжній об'єкт
 static Professor no_professor;
 
 lesson::lesson() :
@@ -21,7 +19,6 @@ lesson::lesson(const char name_of_lesson[], lessonType lesson_type, Professor &p
     set_name_of_lesson(name_of_lesson);
 }
 
-//сетери
 void lesson::set_name_of_lesson(const char new_name[]) {
     int i = 0;
     if (new_name != nullptr) {
@@ -49,23 +46,7 @@ void lesson::set_lesson_End(const DataTime &new_end) {
     lesson_End = new_end;
 }
 
-//гетери
-const char *lesson::get_name_of_lesson() const {
-    return name_of_lesson;
-}
-
-lessonType lesson::get_lesson_type() const {
-    return lesson_type;
-}
-
-const Professor &lesson::get_professor() const {
-    return *professor;
-}
-
-DataTime lesson::get_lesson_Start() const {
-    return lesson_Start;
-}
-
-DataTime lesson::get_lesson_End() const {
-    return lesson_End;
+std::ostream &operator<<(std::ostream &out, const lesson &item) {
+    return out << item.lesson_Start.time << "-" << item.lesson_End.time << "  "
+               << item.name_of_lesson << " (" << *item.professor << ")";
 }

@@ -18,7 +18,6 @@ work_day::work_day(lesson list_of_lessons[], int lessons_count, const DataTime &
     set_new_list_of_lessons(list_of_lessons, lessons_count);
 }
 
-//сетери
 void work_day::set_new_list_of_lessons(lesson &one_lesson) {
     list_of_lessons = &one_lesson;
     lessons_count = 1;
@@ -38,15 +37,13 @@ void work_day::set_new_data_time(const DataTime &time) {
     DayDataTime = time;
 }
 
-//гетери
-DataTime work_day::get_new_data_time() const {
-    return DayDataTime;
-}
-
-lesson *work_day::get_list_of_lessons() const {
-    return list_of_lessons;
-}
-
-int work_day::get_lessons_count() const {
-    return lessons_count;
+std::ostream &operator<<(std::ostream &out, const work_day &day) {
+    if (day.list_of_lessons == nullptr || day.lessons_count == 0) {
+        return out << " пар немає\n";
+    }
+    out << "\n";
+    for (int i = 0; i < day.lessons_count; i++) {
+        out << "  " << day.list_of_lessons[i] << "\n";
+    }
+    return out;
 }

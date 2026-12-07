@@ -1,4 +1,3 @@
-#include <iomanip>
 #include <iostream>
 #include "Classes/schedule_file.h"
 using namespace std;
@@ -7,41 +6,9 @@ using namespace std;
 #include <windows.h>
 #endif
 
-void print_time(const DataTime &date) {
-    DataTime::Time time = date.get_time();
-    cout << setfill('0') << setw(2) << time.get_hour() << ":" << setw(2) << time.get_minute();
-}
-
-void print_week(const work_week &week) {
-    const char *day_names[DAYS_IN_WORK_WEEK] = {
-        "Понеділок", "Вівторок", "Середа", "Четвер", "П'ятниця", "Субота"
-    };
-
-    cout << "Тиждень №" << week.get_week_number() << "\n";
-    const work_day *days = week.get_days();
-    for (int i = 0; i < work_week::get_days_count(); i++) {
-        cout << day_names[i] << ":";
-        if (days[i].get_lessons_count() == 0) {
-            cout << " пар немає\n";
-            continue;
-        }
-        cout << "\n";
-        const lesson *lessons = days[i].get_list_of_lessons();
-        for (int j = 0; j < days[i].get_lessons_count(); j++) {
-            cout << "  ";
-            print_time(lessons[j].get_lesson_Start());
-            cout << "-";
-            print_time(lessons[j].get_lesson_End());
-            char full_name[FULL_NAME_SIZE];
-            lessons[j].get_professor().get_full_name(full_name, FULL_NAME_SIZE);
-            cout << "  " << lessons[j].get_name_of_lesson() << " (" << full_name << ")\n";
-        }
-    }
-}
-
 int main() {
 #ifdef _WIN32
-    SetConsoleOutputCP(CP_UTF8); // щоб кирилиця нормально виводилась у консоль
+    SetConsoleOutputCP(CP_UTF8);
 #endif
 
     Professor ivanenko("Іваненко", "Іван", "Іванович");
@@ -75,6 +42,6 @@ int main() {
         cout << "Не вдалося прочитати schedule.bin\n";
         return 1;
     }
-    print_week(loaded_week);
+    cout << loaded_week;
     return 0;
 }
