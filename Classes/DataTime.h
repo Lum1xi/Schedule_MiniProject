@@ -1,17 +1,13 @@
 #pragma once
+#include <istream>
 #include <ostream>
 #include "MonthType.h"
 
-class lesson;
-
 class DataTime {
-    friend class schedule_file;
-    friend std::ostream &operator<<(std::ostream &out, const lesson &item);
-
 public:
     class Time {
-        friend class schedule_file;
         friend std::ostream &operator<<(std::ostream &out, const Time &time);
+
         int hour;
         int minute;
 
@@ -25,7 +21,11 @@ public:
     DataTime(int day, MonthType month, int year, Time time);
     DataTime(int day, MonthType month, int year);
 
+    Time get_time() const;
     bool has_time() const;
+
+    void write(std::ostream &out) const;
+    bool read(std::istream &in);
 
 private:
     int day;

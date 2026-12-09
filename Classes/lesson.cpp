@@ -1,4 +1,5 @@
 #include "lesson.h"
+#include "binary_io.h"
 
 static Professor no_professor;
 
@@ -46,7 +47,21 @@ void lesson::set_lesson_End(const DataTime &new_end) {
     lesson_End = new_end;
 }
 
+void lesson::write(std::ostream &out) const {
+    write_raw(out, name_of_lesson);
+    write_raw(out, lesson_type);
+    professor->write(out);
+    lesson_Start.write(out);
+    lesson_End.write(out);
+}
+
+bool lesson::read(std::istream &in, Professor &file_professor) {
+    return read_text(in, name_of_lesson) && read_raw(in, lesson_type) &&
+           lesson_type >= lessonType::Lecture && lesson_type <= lessonType::Elective_course &&
+           file_professor.read(in) && lesson_Start.read(in) && lesson_End.read(in);
+}
+
 std::ostream &operator<<(std::ostream &out, const lesson &item) {
-    return out << item.lesson_Start.time << "-" << item.lesson_End.time << "  "
+    return out << item.lesson_Start.get_time() << "-" << item.lesson_End.get_time() << "  "
                << item.name_of_lesson << " (" << *item.professor << ")";
 }

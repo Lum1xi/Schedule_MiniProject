@@ -18,5 +18,6 @@ add_executable(Schedule_MiniProject
         Classes/work_week.h
         Classes/work_week.cpp
         Classes/WeekDayType.h
+        Classes/binary_io.h
         Classes/schedule_file.h
         Classes/schedule_file.cpp)

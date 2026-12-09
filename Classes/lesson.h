@@ -4,7 +4,6 @@
 #include "Professor.h"
 #define LIST_SIZE 100
 class lesson {
-    friend class schedule_file;
     friend std::ostream &operator<<(std::ostream &out, const lesson &item);
 
     char name_of_lesson[LIST_SIZE]{};
@@ -23,4 +22,7 @@ public:
     void set_professor(Professor &new_professor);
     void set_lesson_Start(const DataTime &new_start);
     void set_lesson_End(const DataTime &new_end);
+
+    void write(std::ostream &out) const;
+    bool read(std::istream &in, Professor &file_professor);
 };

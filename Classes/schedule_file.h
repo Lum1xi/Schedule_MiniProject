@@ -1,5 +1,5 @@
 #pragma once
-#include <fstream>
+#include <istream>
 #include "work_week.h"
 
 #define MAX_LESSONS_PER_DAY 10
@@ -10,10 +10,7 @@ class schedule_file {
     int professors_count = 0;
     lesson lessons[DAYS_IN_WORK_WEEK][MAX_LESSONS_PER_DAY];
 
-    static void write_date(std::ofstream &out, const DataTime &date);
-    static void write_lesson(std::ofstream &out, const lesson &item);
-    static bool read_date(std::ifstream &in, DataTime &date);
-    bool read_lesson(std::ifstream &in, lesson &item);
+    bool read_lesson(std::istream &in, lesson &item);
     Professor *find_or_add_professor(const Professor &professor);
 
 public:
